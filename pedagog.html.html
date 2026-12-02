@@ -47,8 +47,8 @@ h1 em,h2 em{background:linear-gradient(90deg,var(--red),#ff9a3d,var(--red));back
 .up{position:fixed;font-size:28px;z-index:8;pointer-events:none;animation:upk 1s forwards}@keyframes upk{to{transform:translateY(-70px) scale(1.6);opacity:0}}
 .s{padding-top:60px;padding-bottom:150px}
 #cv{bottom:0;height:110px}
-.nav{bottom:auto;top:50%;margin-top:-23px;pointer-events:none}.nav button{pointer-events:auto}
-#hero{position:fixed;right:clamp(10px,5vw,90px);top:50%;width:min(36vw,520px);height:min(36vw,520px);transform:translateY(-52%);z-index:2;pointer-events:none;transition:opacity .6s}@media(max-width:900px){#hero{display:none}}
+.nav{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:auto;right:clamp(14px,3vw,40px);padding:0;gap:10px;justify-content:flex-end;transition:opacity .4s}.nav button{width:38px;height:38px;font-size:1em}.nav.hid{opacity:0}.nav.hid button{pointer-events:none}
+#hero{position:fixed;right:clamp(10px,5vw,90px);top:50%;width:min(24vw,340px);height:min(24vw,340px);transform:translateY(-52%);z-index:2;pointer-events:none;transition:opacity .6s}@media(max-width:900px){#hero{display:none}}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head><body>
 <div id="pb"></div><div class="bl" style="width:420px;height:420px;background:#ffc24b;top:-120px;right:-80px"></div><div class="bl" style="width:380px;height:380px;background:#12a594;bottom:-140px;left:-100px;animation-delay:-6s"></div>
 <div class="hd"><span>TED Talk · <b id="tm">0:00</b></span><span><b id="lk">👍 0</b> &nbsp; <span id="ct">1 / 7</span></span></div>
@@ -188,5 +188,6 @@ rs();addEventListener('resize',rs);const ck=new THREE.Clock();
 g.rotation.y=Math.sin(t*.6)*.5+mx*.7;g.rotation.x=-.3+my*.5;g.position.y=Math.sin(t*1.2)*.12;
 nd.rotation.z=Math.sin(t*2)*.5+Math.sin(t*5.1)*.1+t*.15;R.render(sc,cam)})();
 })()}catch(err){}
+const nv=document.querySelector('.nav');let ht;function wake(){nv.classList.remove('hid');clearTimeout(ht);ht=setTimeout(()=>nv.classList.add('hid'),2500)}addEventListener('mousemove',wake);addEventListener('pointerdown',wake);wake();
 first=0;
 </script></body></html>
