@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Я — педагог нового формата</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#faf7f2;--ink:#1d1b2e;--mu:#6b6880;--red:#e8412c;--teal:#12a594;--sun:#ffc24b;--card:#fff;--bd:#ece6db;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(700px 450px at 100% 0,rgba(255,194,75,.35),transparent),radial-gradient(600px 450px at 0 100%,rgba(18,165,148,.18),transparent),var(--bg);color:var(--ink);font:400 clamp(15px,1.55vw,19px)/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(34px,7vw,92px)}h2{font-size:clamp(26px,4vw,52px)}h1 em,h2 em{color:var(--red);font-style:normal}
+#pb{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:0;background:var(--red);transition:width .5s;z-index:9}
+.hd{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;justify-content:space-between;padding:0 clamp(18px,5vw,70px);font-size:.78em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);z-index:5}
+.hd b{color:var(--red)}
+.s{position:absolute;inset:0;padding:78px clamp(20px,7vw,110px) 84px;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s;overflow:auto}
+.s.on{opacity:1;pointer-events:auto}
+.s.on>*{animation:up .7s both}.s.on>*:nth-child(2){animation-delay:.1s}.s.on>*:nth-child(3){animation-delay:.2s}.s.on>*:nth-child(4){animation-delay:.3s}.s.on>*:nth-child(5){animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.tag{display:inline-block;width:fit-content;background:var(--ink);color:#fff;border-radius:99px;padding:5px 14px;font-size:.72em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.mu{color:var(--mu)}.lead{font-size:1.2em;max-width:680px;color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:22px;box-shadow:0 14px 40px rgba(60,40,20,.07)}
+.row{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));max-width:1050px}
+.btn{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--bd);border-radius:18px;padding:16px 18px;text-align:left;cursor:pointer;transition:.25s;font-weight:600}
+.btn:hover{border-color:var(--red);transform:translateY(-3px)}.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rev{max-width:720px;margin-top:20px;padding:18px 22px;border-radius:18px;background:#fff3d6;display:none}.rev.on{display:block;animation:up .5s}
+.sw{display:inline-flex;background:#eee8dc;border-radius:99px;padding:5px;margin-bottom:22px;width:fit-content}
+.sw button{font:inherit;font-weight:800;border:0;background:none;padding:10px 26px;border-radius:99px;cursor:pointer;color:var(--mu)}.sw button.on{background:var(--red);color:#fff}
+.big{font-size:2.4em;line-height:1}
+.tabs{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:20px;max-width:1050px}
+@media(max-width:720px){.tabs{grid-template-columns:1fr}}
+.tabs .l{display:grid;gap:10px;align-content:start}
+.pn h3{font-family:Fraunces,serif;font-size:1.9em;margin:.2em 0}
+.n{font-family:Fraunces,serif;font-size:4.5em;line-height:.9;color:var(--red);font-weight:800}
+.pg{height:12px;background:#eee8dc;border-radius:9px;overflow:hidden;margin:10px 0 14px}.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--sun));transition:width .5s}
+.bd{display:flex;gap:10px;flex-wrap:wrap}.bd button{font:inherit;font-weight:600;background:#f4efe6;border:1.5px dashed #cfc6b4;border-radius:99px;padding:8px 14px;cursor:pointer;transition:.25s}.bd button.on{background:var(--teal);color:#fff;border:1.5px solid var(--teal);transform:scale(1.04)}
+.st{display:flex;gap:14px;margin-bottom:18px;font-size:1.05em}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1050px;align-items:center}@media(max-width:720px){.two{grid-template-columns:1fr}}.st>span{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800}
+.nav{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(18px,5vw,70px);z-index:5}
+.nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--bd);background:var(--card);cursor:pointer;font-size:1.1em;color:var(--ink)}.nav button:hover{background:var(--ink);color:#fff}
+#notes{position:fixed;left:14px;right:14px;bottom:72px;background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;font-size:.85em;display:none;z-index:8}#notes.on{display:block}
+.bl{position:fixed;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none;animation:fl 12s ease-in-out infinite alternate}@keyframes fl{to{transform:translate(-60px,50px) scale(1.2)}}
+.s{justify-content:flex-start;transition:opacity .25s}.s>:first-child{margin-top:auto}.s>:last-child{margin-bottom:auto}.s.fin7{padding-bottom:calc(38vh + 30px)}
+h1 em,h2 em{background:linear-gradient(90deg,var(--red),#ff9a3d,var(--red));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}@keyframes sh{to{background-position:200% 0}}
+.card{transition:transform .15s,box-shadow .3s}.nm{font-weight:800;letter-spacing:.22em;font-size:1.05em;color:var(--ink);margin-top:10px}
+#cv{position:fixed;left:0;right:0;bottom:64px;height:110px;width:100%;pointer-events:none;z-index:4}#cv.fin{bottom:0;height:38vh}
+.cr{display:none;position:fixed;right:clamp(20px,6vw,90px);top:96px;height:36vh;width:300px;overflow:hidden;text-align:center;z-index:3;-webkit-mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(transparent,#000 18%,#000 82%,transparent)}.cr.on{display:block}.cr div{padding-top:36vh;animation:rl 18s linear infinite}.cr p{margin:0 0 20px;color:var(--mu);font-size:.9em}.cr b{display:block;color:var(--ink);font-family:Fraunces,serif;font-size:1.25em}@keyframes rl{to{transform:translateY(-100%)}}@media(max-width:1200px){.cr.on{display:none}}
+.cf{position:fixed;top:-20px;width:9px;height:14px;z-index:7;pointer-events:none;animation:cf linear forwards}@keyframes cf{to{transform:translateY(110vh) rotate(720deg)}}
+.up{position:fixed;font-size:28px;z-index:8;pointer-events:none;animation:upk 1s forwards}@keyframes upk{to{transform:translateY(-70px) scale(1.6);opacity:0}}
+.s{padding-top:60px;padding-bottom:150px}
+#cv{bottom:0;height:110px}
+.nav{bottom:auto;top:50%;margin-top:-23px;pointer-events:none}.nav button{pointer-events:auto}
+#hero{position:fixed;right:clamp(10px,5vw,90px);top:50%;width:min(36vw,520px);height:min(36vw,520px);transform:translateY(-52%);z-index:2;pointer-events:none;transition:opacity .6s}@media(max-width:900px){#hero{display:none}}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head><body>
+<div id="pb"></div><div class="bl" style="width:420px;height:420px;background:#ffc24b;top:-120px;right:-80px"></div><div class="bl" style="width:380px;height:380px;background:#12a594;bottom:-140px;left:-100px;animation-delay:-6s"></div>
+<div class="hd"><span>TED Talk · <b id="tm">0:00</b></span><span><b id="lk">👍 0</b> &nbsp; <span id="ct">1 / 7</span></span></div>
+
+<section class="s on"><span class="tag">СРО 5 · авторская модель</span>
+<h1>Я — педагог<br><em>нового формата</em></h1>
+<p class="lead">Как перестать «передавать знания» и начать учить учиться.</p>
+<p id="who" class="nm"></p></section>
+
+<section class="s"><span class="tag">Вопрос залу</span>
+<h2>Чему научить ребёнка, чтобы он <em>не потерялся</em> в будущем?</h2>
+<div class="row" id="poll">
+<button class="btn" onclick="pk(this)">📚 Выучить как можно больше фактов</button>
+<button class="btn" onclick="pk(this)">🧭 Искать, проверять и думать самому</button>
+<button class="btn" onclick="pk(this)">🏆 Получать только высокие оценки</button></div>
+<div class="rev" id="r2"><b>Любой ответ ценен.</b> Но факты устаревают быстрее, чем выходят учебники. Поэтому в центре моей модели не «передатчик знаний», а человек, который учит учиться.</div></section>
+
+<section class="s"><span class="tag">Что изменилось</span>
+<h2>Роль учителя: <em>было → стало</em></h2>
+<div class="sw"><button class="on" onclick="sw(0,this)">Было</button><button onclick="sw(1,this)">Стало</button></div>
+<div class="row" id="swg"></div></section>
+
+<section class="s"><span class="tag">Ключевая идея</span>
+<h2>Модель <em>«4 роли»</em></h2>
+<div class="tabs"><div class="l" id="tl"></div><div class="card pn" id="pn"></div></div></section>
+
+<section class="s"><span class="tag">В практике</span>
+<h2>Урок, который <em>затягивает</em></h2>
+<div class="two">
+<div><div class="st"><span>1</span><div><b>Вызов</b><br><span class="mu">Проблема из жизни вместо темы из учебника. Например: «Почему в нашем районе пробки?»</span></div></div>
+<div class="st"><span>2</span><div><b>Действие</b><br><span class="mu">Ученики исследуют, спорят и работают в командах, а я направляю.</span></div></div>
+<div class="st"><span>3</span><div><b>Рефлексия</b><br><span class="mu">Что понял, что удивило, что дальше.</span></div></div></div>
+<div class="card"><b>Карта прогресса ученика</b><div class="mu" style="font-size:.9em">Награда за процесс, а не только за оценку. Нажмите на бейдж.</div>
+<div class="pg"><i id="pgi"></i></div>
+<div class="bd" id="bd"></div><p id="bm" class="mu" style="margin:14px 0 0;font-weight:600">Собрано: 0 / 4</p></div></div></section>
+
+<section class="s"><span class="tag">Результат и внедрение</span>
+<h2>Что меняется <em>на выходе</em></h2>
+<div class="row">
+<div class="card"><div class="n">1</div><b>Вовлечённость</b><div class="mu">Ученик участвует, а не присутствует.</div></div>
+<div class="card"><div class="n">2</div><b>Самостоятельность</b><div class="mu">Умеет искать, проверять, выбирать путь.</div></div>
+<div class="card"><div class="n">3</div><b>Рефлексия</b><div class="mu">Понимает, как он учится и что улучшить.</div></div></div>
+<p class="lead" style="margin-top:20px">Внедрение: диагностика класса → пилотный модуль → рефлексия и масштаб.</p></section>
+
+<section class="s fin7"><span class="tag">Главная мысль</span>
+<h1 style="font-size:clamp(28px,4.6vw,66px);max-width:min(780px,100%)">Педагог нового формата — тот, после кого ученик <em>хочет учиться дальше.</em></h1>
+<p class="lead">Спасибо за внимание! Я готов ответить на ваши вопросы.</p><p class="mu"><b style="color:var(--ink);letter-spacing:.14em">ЕРКАНАТ</b> · «Я — педагог нового формата»</p></section>
+
+<div class="cr" id="cr"><div><p>В ГЛАВНЫХ РОЛЯХ</p><p>Педагог нового формата<b>ЕРКАНАТ</b></p><p>Ученики<b>Вся аудитория</b></p><p>Режиссёр<b>Любопытство</b></p><p>Музыка<b>Тишина перед вопросом</b></p><p>Спецэффекты<b>Ваши аплодисменты</b></p><p>Никакие ученики<br>не пострадали</p></div></div><div id="notes"></div>
+<div class="nav"><button onclick="go(i-1)" aria-label="Назад">←</button><button onclick="go(i+1)" aria-label="Вперёд">→</button></div>
+
+<script>
+const NAME="ЕРКАНАТ";
+const NOTES=["Пауза, улыбка. «Добрый день! Я хочу начать не с себя, а с вас». (~20 сек)","Дайте залу 15 секунд ответить. Свяжите с идеей: знания устаревают, навыки нет. (~40 сек)","Сначала «было», потом «стало». Фраза: «Учитель — не источник, а навигатор». (~30 сек)","Сердце выступления: по одной фразе на каждую роль. (~60 сек)","Покажите пример урока и нажмите бейджи вместе с залом. Награда за процесс. (~50 сек)","Три эффекта и шаги внедрения, без лишних деталей. (~30 сек)","Ключевая фраза, пауза, благодарность. (~20 сек)"];
+const ROLES=[["🧭","Навигатор смысла","Помогаю ученику увидеть, зачем ему тема, и выстроить свой маршрут."],["🏗","Архитектор среды","Создаю безопасное пространство, где можно ошибаться и пробовать."],["🤝","Фасилитатор","Организую сотрудничество и диалог вместо монолога у доски."],["🔬","Исследователь","Сам учусь, пробую цифровые инструменты и проверяю, что работает."]];
+const SW=[[["📖","Источник знаний"],["📢","Говорит — слушают"],["📝","Оценка как итог"]],[["🧭","Навигатор и наставник"],["💬","Диалог и сотрудничество"],["📈","Прогресс и обратная связь"]]];
+const BD=["Задал вопрос","Нашёл ошибку","Объяснил другу","Предложил идею"];
+let i=0,t0=0;const S=[...document.querySelectorAll(".s")];
+who.textContent="ВЫСТУПАЕТ · "+NAME;
+function go(n){n=Math.max(0,Math.min(S.length-1,n));if(busy){pend=n;return}if(n==i&&!first)return;if(window.TR&&!first){busy=1;TR.play(()=>show(n),()=>{busy=0;if(pend!=null&&pend!=i){const q=pend;pend=null;go(q)}pend=null})}else show(n)}
+let busy=0,pend=null,first=1;
+function show(n){if(n&&!t0)t0=Date.now();i=n;S.forEach((s,k)=>s.classList.toggle("on",k==n));pb.style.width=(n+1)/S.length*100+"%";ct.textContent=(n+1)+" / "+S.length;notes.textContent="🎤 "+NOTES[n];fx(n);window.HC&&(HC.style.opacity=n?0:1)}
+function pk(b){b.classList.add("on");r2.classList.add("on")}
+function sw(k,b){document.querySelectorAll(".sw button").forEach(x=>x.classList.remove("on"));b.classList.add("on");swg.innerHTML=SW[k].map(a=>`<div class="card"><div class="big">${a[0]}</div><b>${a[1]}</b></div>`).join("")}
+function rl(k){document.querySelectorAll("#tl .btn").forEach((b,j)=>b.classList.toggle("on",j==k));const r=ROLES[k];pn.innerHTML=`<div class="big">${r[0]}</div><h3>${r[1]}</h3><p class="mu">${r[2]}</p>`}
+tl.innerHTML=ROLES.map((r,k)=>`<button class="btn" onclick="rl(${k})">${k+1}. ${r[1]}</button>`).join("");
+bd.innerHTML=BD.map(t=>`<button onclick="bg(this)">⭐ ${t}</button>`).join("");function bg(b){b.classList.toggle("on");const n=document.querySelectorAll("#bd .on").length;pgi.style.width=n/4*100+"%";bm.textContent=n==4?"Все бейджи собраны. Ученик сам видит свой рост 🎉":"Собрано: "+n+" / 4"}
+sw(0,document.querySelector(".sw button"));rl(0);go(0);
+setInterval(()=>{if(t0){const s=Math.floor((Date.now()-t0)/1000);tm.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}},1000);
+addEventListener("keydown",e=>{if([" ","ArrowRight","PageDown"].includes(e.key)){e.preventDefault();go(i+1)}else if(["ArrowLeft","PageUp"].includes(e.key))go(i-1);else if(e.key=="n"||e.key=="т")notes.classList.toggle("on");else if(e.key=="f")document.documentElement.requestFullscreen?.()});
+let sx=0;addEventListener("touchstart",e=>sx=e.touches[0].clientX);addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>70)go(i+(d<0?1:-1))});
+let likes=0;
+function fx(n){window.W3&&W3.mode(n)}
+function burst(){const C=['#e8412c','#12a594','#ffc24b','#7c5cff','#ff7aa8'];for(let k=0;k<80;k++){const d=document.createElement('div');d.className='cf';d.style.cssText=`left:${Math.random()*100}vw;background:${C[k%5]};animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*.6}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),6500)}}
+addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.card');document.querySelectorAll('.card').forEach(x=>{if(x!==c)x.style.transform=''});if(c){const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${px*10}deg) rotateX(${-py*10}deg) translateY(-4px)`}});
+try{(function(){
+if(!window.THREE)return;
+const cv=document.createElement('canvas');cv.id='cv';document.body.appendChild(cv);
+const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene(),cam=new THREE.OrthographicCamera(0,1,1,0,-500,500);
+sc.add(new THREE.AmbientLight(0xffffff,.8));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(1,3,4);sc.add(dl);
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.55}),SK=0xffd9b8;
+function ad(geo,mat,x,y,z,p){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);p.add(m);return m}
+function mk(col,cap){const g=new THREE.Group(),Sp=r=>new THREE.SphereGeometry(r,20,14),Cy=(r,h)=>new THREE.CylinderGeometry(r,r,h,10);
+const b=ad(Sp(.2),M(col),0,.47,0,g);b.scale.set(1,1.15,.9);
+ad(Sp(.17),M(SK),0,.82,0,g);
+[-.06,.06].forEach(x=>ad(Sp(.022),M(0x222222),x,.84,.16,g));
+if(cap){ad(new THREE.BoxGeometry(.34,.03,.34),M(0x1d1b2e),0,.99,0,g);ad(Cy(.1,.08),M(0x1d1b2e),0,.95,0,g);ad(Cy(.012,.14),M(0xffc24b),.15,.9,.1,g)}
+const lg=x=>{const p=new THREE.Group();p.position.set(x,.27,0);g.add(p);ad(Cy(.05,.26),M(0x2b2a44),0,-.12,0,p);return p};
+const am=x=>{const p=new THREE.Group();p.position.set(x,.6,0);g.add(p);ad(Cy(.04,.24),M(col),0,-.11,0,p);ad(Sp(.05),M(SK),0,-.25,0,p);return p};
+const lL=lg(-.07),rL=lg(.07),lA=am(-.23),rA=am(.23);
+const th=ad(new THREE.BoxGeometry(.09,.04,.04),M(SK),.045,-.27,0,rA);th.visible=false;
+return{g,lL,rL,lA,rA,th}}
+const PAL=[0xe8412c,0x12a594,0xffc24b,0x7c5cff,0xff7aa8],ch=[];
+let W=innerWidth,H=110;
+PAL.forEach((c,k)=>{const o=mk(c,k==0);o.x=(k+.5)/5*W;o.dir=k%2?1:-1;o.st='walk';o.t=1+Math.random()*3;o.ph=k;o.y=0;o.vy=0;sc.add(o.g);ch.push(o)});
+function rs(){W=innerWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.right=W;cam.top=H;cam.updateProjectionMatrix();ch.forEach(o=>o.g.scale.setScalar(H*.55))}
+rs();addEventListener('resize',rs);
+const ck=new THREE.Clock(),lp=(a,b,k)=>a+(b-a)*Math.min(1,k);
+function tick(){requestAnimationFrame(tick);const dt=Math.min(ck.getDelta(),.05),S=H*.55;
+ch.forEach(o=>{o.t-=dt;
+if(o.t<=0){const r=Math.random();if(r<.5){o.st='walk';o.dir=Math.random()<.5?-1:1;o.t=2+Math.random()*4}else if(r<.72){o.st='thumb';o.t=1.8}else if(r<.86){o.st='wave';o.t=1.8}else if(r<.94){o.st='spin';o.t=.9}else{o.st='jump';o.t=.7;o.vy=2.6}}
+let ry=0,jy=0,rz=0,sv=0;
+if(o.st=='walk'){o.ph+=dt*9;sv=Math.sin(o.ph)*.7;o.x+=o.dir*S*.55*dt;ry=o.dir*1.15;jy=Math.abs(Math.sin(o.ph))*.03;if(o.x<S*.25)o.dir=1;if(o.x>W-S*.25)o.dir=-1}
+else if(o.st=='thumb'){rz=Math.PI/2;jy=Math.abs(Math.sin(o.t*5))*.05}
+else if(o.st=='wave'){rz=2.7+Math.sin(o.t*14)*.35}
+else if(o.st=='spin'){o.g.rotation.y+=dt*9;ry=null}
+
+if(ry!==null)o.g.rotation.y=lp(o.g.rotation.y%(Math.PI*2),ry,dt*8);
+const k=dt*12;
+o.lL.rotation.x=lp(o.lL.rotation.x,-sv,k);o.rL.rotation.x=lp(o.rL.rotation.x,sv,k);
+o.lA.rotation.x=lp(o.lA.rotation.x,sv*.8,k);
+o.rA.rotation.z=lp(o.rA.rotation.z,rz,k);o.rA.rotation.x=lp(o.rA.rotation.x,rz?0:-sv*.8,k);
+o.th.visible=o.st=='thumb';
+o.vy-=9*dt;o.y=Math.max(0,o.y+o.vy*dt);if(o.y==0&&o.vy<0)o.vy=0;o.g.position.set(o.x,H*.04+(o.y+jy)*S,0)});for(let a=0;a<ch.length;a++)for(let b=a+1;b<ch.length;b++){const A=ch[a],B=ch[b],m=S*.55,d=B.x-A.x;if(Math.abs(d)<m&&Math.abs(A.y-B.y)<.5){const sg=d<0?-1:1,p=(m-Math.abs(d))/2;A.x-=sg*p;B.x+=sg*p;if(A.st=='walk')A.dir=-sg;if(B.st=='walk')B.dir=sg;A.g.position.x=A.x;B.g.position.x=B.x}}
+R.render(sc,cam)}
+tick();
+addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom)return;const rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2(e.clientX/W*2-1,-((e.clientY-r.top)/H)*2+1),cam);ch.forEach(o=>{if(rc.intersectObject(o.g,true).length){o.st='thumb';o.t=1.8;o.vy=2.2;likes++;lk.textContent='👍 '+likes;const u=document.createElement('div');u.className='up';u.textContent='👍';u.style.left=e.clientX+'px';u.style.top=e.clientY+'px';document.body.appendChild(u);setTimeout(()=>u.remove(),1000);if(likes%10==0)burst()}})});
+window.W3={mode(n){const f=n==6;cv.classList.toggle('fin',f);cr.classList.toggle('on',f);rs();if(f)setTimeout(burst,300)}};
+fx(i);
+})()}catch(err){}
+try{(function(){
+if(!window.THREE)return;
+const cv=document.createElement('canvas');cv.id='hero';document.body.appendChild(cv);window.HC=cv;
+const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true}),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.z=7.5;
+sc.add(new THREE.AmbientLight(0xffffff,.8));const dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(3,4,5);sc.add(dl);
+const M=(c,m)=>new THREE.MeshStandardMaterial({color:c,roughness:.35,metalness:m||.2}),g=new THREE.Group();sc.add(g);
+g.add(new THREE.Mesh(new THREE.TorusGeometry(1.7,.14,20,64),M(0x1d1b2e,.4)));
+const fc=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,.12,64),M(0xfaf7f2,.05));fc.rotation.x=Math.PI/2;g.add(fc);
+for(let k=0;k<4;k++){const m=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),M(0xffc24b,.5)),a=k*Math.PI/2;m.position.set(Math.sin(a)*1.4,Math.cos(a)*1.4,.1);g.add(m)}
+const nd=new THREE.Group(),n1=new THREE.Mesh(new THREE.ConeGeometry(.28,1.5,4),M(0xe8412c)),n2=new THREE.Mesh(new THREE.ConeGeometry(.28,1.5,4),M(0x12a594));
+n1.position.y=.75;n2.position.y=-.75;n2.rotation.z=Math.PI;nd.add(n1,n2);nd.position.z=.15;g.add(nd);
+let mx=0,my=0;addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function rs(){const s=cv.clientWidth||400;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(s,s,false)}
+rs();addEventListener('resize',rs);const ck=new THREE.Clock();
+(function f(){requestAnimationFrame(f);if(cv.style.opacity==='0')return;const t=ck.getElapsedTime();
+g.rotation.y=Math.sin(t*.6)*.5+mx*.7;g.rotation.x=-.3+my*.5;g.position.y=Math.sin(t*1.2)*.12;
+nd.rotation.z=Math.sin(t*2)*.5+Math.sin(t*5.1)*.1+t*.15;R.render(sc,cam)})();
+})()}catch(err){}
+first=0;
+</script></body></html>
